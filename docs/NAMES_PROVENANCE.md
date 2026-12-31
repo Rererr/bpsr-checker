@@ -1,10 +1,13 @@
 # 名前辞書の出自（Third-party notices）
 
-本リポジトリが同梱する名前辞書データ（下記ファイル）には、**BPSR-ZDPS**（MIT ライセンス）の
-テーブルからローカルで派生したデータが含まれる。
+本リポジトリが同梱する名前辞書データ（下記ファイル）には、**BPSR-ZDPS** と **bpsr-data**
+（いずれも MIT ライセンス）のテーブルからローカルで派生したデータが含まれる。
 
 - **BPSR-ZDPS** — https://github.com/Blue-Protocol-Source/BPSR-ZDPS
   - License: MIT — Copyright (c) 2025 Blue-Protocol-Source
+- **bpsr-data** — https://github.com/Bing-su/bpsr-data
+  - License: MIT — Copyright (c) 2026 dowon
+  - 使用箇所: `ImagineSkillNames.json` のシーズン4分の日本語名と召喚 id の紐付け、`SkillName.ja.json` の追補分
 
 ## 派生データを含む同梱ファイル
 

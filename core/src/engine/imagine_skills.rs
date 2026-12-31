@@ -299,6 +299,41 @@ mod tests {
         assert_eq!(imagine_name(-1), None); // 完全未登録
     }
 
+    // Issue #26: S4 のイマジンが未収録で一覧から消えていた。装備リスト(attr116)の canonical id と
+    // 召喚体が報告する id の両方が同じ名前へ解決されること。
+    #[test]
+    fn season4_imagines_resolve_from_canonical_and_summon_ids() {
+        let _guard = crate::engine::imagine_test_support::guard();
+        for (canonical, summon, name) in [
+            (3894, 941040, "暴風竜ヴェルドラ"),
+            (3898, 1002241, "渓谷の闘技者"),
+            (3899, 1123041, "ゴブリンセージ"),
+            (3988, 10270141, "トナティウ"),
+            (3989, 10280041, "陽炎＆月影"),
+            (3990, 10290141, "幻花の残骸"),
+            (3991, 10300141, "蝕花の残影"),
+            (3992, 1123141, "貝を集めし邪教徒"),
+            (3993, 1122741, "渓谷の尖兵"),
+            (3994, 1123541, "流浪の旅人"),
+            (3995, 1123941, "渓流の異影"),
+            (3996, 1122341, "夢現の宿主"),
+            (3997, 1122241, "エビキノコパライズ"),
+            (3998, 1123841, "ダークリバーフィン"),
+            (3999, 1123441, "渓谷の遊猟者"),
+        ] {
+            assert_eq!(imagine_name(canonical).as_deref(), Some(name));
+            assert_eq!(imagine_name(summon).as_deref(), Some(name));
+        }
+        // 変身型で召喚体を持たない。
+        assert_eq!(imagine_name(3896).as_deref(), Some("リムル"));
+        // コラボ2種は元テーブルに英語名が無く手で補ったので、英語名も確かめる。
+        let entries = imagine_entries();
+        for (ja, en) in [("リムル", "Rimuru"), ("暴風竜ヴェルドラ", "Storm Dragon Veldora")] {
+            let entry = entries.iter().find(|e| e.canonical == ja).expect("collab imagine group");
+            assert_eq!(entry.name_en.as_deref(), Some(en));
+        }
+    }
+
     // キングゴブリン(3946)の召喚体が報告する子イマジン名（1008641→嵐のゴブリンウォーリアー等）は
     // 親の子として判定される。親自身・無関係な親・子でない名前は false。
     #[test]

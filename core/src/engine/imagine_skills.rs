@@ -139,7 +139,8 @@ pub fn is_nested_summon_child(parent_name: &str, child_name: &str) -> bool {
 }
 
 /// スキルIDを解決名（＝canonical）でグループ化した1件。
-/// `main_skill_id` は 3900〜3999 の canonical 範囲内の最小id（無ければ全体の最小id）、
+/// `main_skill_id` は 3900〜3999 の canonical 範囲内の最小id（無ければ全体の最小id。
+/// 例: 3893〜3899 の S4 イマジン）、
 /// `clone_skill_ids` はそれ以外を昇順で並べたもの（分身/召喚スキルID）。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ImagineEntry {
@@ -324,7 +325,7 @@ mod tests {
             assert_eq!(imagine_name(canonical).as_deref(), Some(name));
             assert_eq!(imagine_name(summon).as_deref(), Some(name));
         }
-        // 変身型で召喚体を持たない。
+        // 変身型。分身体の id は奥義と内部名が異なり名前へ紐付けられないため、本体だけ確かめる。
         assert_eq!(imagine_name(3896).as_deref(), Some("リムル"));
         // コラボ2種は元テーブルに英語名が無く手で補ったので、英語名も確かめる。
         let entries = imagine_entries();

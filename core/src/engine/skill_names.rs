@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 
 use crate::engine::runtime_settings::{self, Lang};
 
-/// スキル名（英語）。全 id を網羅する基準辞書。
+/// スキル名（英語）。基準辞書（英語名が公開データに無い一部の id は JA 側にだけある）。
 /// 公式 JA 名が無い id・JA 以外の表示言語はこちらを使う。
 static SKILL_NAMES_EN: LazyLock<HashMap<i32, String>> = LazyLock::new(|| {
     let data = include_str!("../../data/json/SkillName.json");
@@ -12,7 +12,8 @@ static SKILL_NAMES_EN: LazyLock<HashMap<i32, String>> = LazyLock::new(|| {
 
 /// スキル名（日本語）。包括的な日本語スキル辞書（旧 SkillName.json 由来を復元、約 1.5 万件）。
 /// JA 表示時のみ優先し、未収録 id は EN（全言語共通の基準辞書）へフォールバックする。
-/// 出自はゲーム内日本語名称（CN→JA 変換/upstream 同期由来）で公式 loc からの抽出ではない。
+/// 出自はゲーム内日本語名称（CN→JA 変換/upstream 同期由来）で公式 loc からの抽出ではない
+/// （S4 の追補分などは公式 JA テーブル由来。docs/NAMES_PROVENANCE.md）。
 /// 別 pkg 探索による公式名抽出は後続タスク（docs/i18n-game-extraction.md）。
 static SKILL_NAMES_JA: LazyLock<HashMap<i32, String>> = LazyLock::new(|| {
     let data = include_str!("../../data/json/SkillName.ja.json");
@@ -40,4 +41,22 @@ pub fn get_skill_name(id: i32) -> String {
             Lang::Ja => format!("不明な技 ({id})"),
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // S4 で増えたスキルが「不明な技 (ID)」と表示されていた。代表 id（イマジン奥義・その召喚体・ボス技）で確かめる。
+    #[test]
+    fn season4_skill_names_are_registered() {
+        for (id, ja, en) in [
+            (3990, "奥義！つぶての嵐", "Arcane! Shatterstone Storm"),
+            (10290141, "奥義！つぶての嵐", "Arcane! Shatterstone Storm (Active)"),
+            (3400006, "フロストレイ", "Frostbeam"),
+        ] {
+            assert_eq!(skill_name_ja(id), Some(ja));
+            assert_eq!(SKILL_NAMES_EN.get(&id).map(String::as_str), Some(en));
+        }
+    }
 }

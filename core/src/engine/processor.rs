@@ -3790,6 +3790,25 @@ mod tests {
         );
     }
 
+    // Issue #26: 装備リストに S4 の「幻花の残骸」(3990) と「ヘヴンスカイ」(3944) が載ったとき、
+    // 2枠とも凸数付きで表示されること。続く召喚(10290141)は同じイマジンの再検知になり、pending を作らない。
+    #[test]
+    fn full_skill_list_shows_season4_imagine_alongside_older_one() {
+        let mut enc = Encounter::default();
+        let uid = 990_026; // name_cache はプロセス共有のため専用 uid を使う
+        enc.entities.insert(EntityKey::player(uid), player());
+
+        process_scene_delta(&mut enc, skill_list_delta(uid, &[(3990, 2), (3944, 5)]));
+        process_scene_delta(&mut enc, summon_spawn_delta(uid, 10_290_141));
+
+        let entity = &enc.entities[&EntityKey::player(uid)];
+        assert_eq!(
+            entity.imagine_display_labels(),
+            vec!["幻花の残骸(2)".to_string(), "ヘヴンスカイ(5)".to_string()]
+        );
+        assert!(entity.pending_imagine.is_none());
+    }
+
     // ロールスキル(簡易版バトルイマジン)は実イマジンの2枠(slots)とは別枠として確定し、対応する
     // canonicalの表示名を role_skill_imagines に反映する。imagines には一切混入しない
     // （3021→サンダーオーガのロールスキルIDを、実イマジン2件(3906/3910)と混ぜたフルリストで確認）。

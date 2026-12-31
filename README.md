@@ -87,7 +87,7 @@
 対処:
 - WinDivert ドライバ (`WinDivert.dll`, `WinDivert64.sys`) およびインストールフォルダをウイルス対策ソフトの除外設定に追加してください。
 - 不安な場合は[ソースコード](https://github.com/Rererr/bpsr-checker)を確認し、自分で[ビルド](#ソースからのビルド)することも可能です (GPL-3.0)。
-- すべてのリリースは VirusTotal でスキャンしています（最新リリースの結果: [インストーラ](https://www.virustotal.com/gui/file/2de7cea8be73919afbfc8e48ab4fc0beff10d5a6375071d83dff8c9777dd36ea/detection) ・ [ポータブル](https://www.virustotal.com/gui/file/713aeae62862ddfff5aea9298c6b72de6a1f9f663a04533352798eeabc36747d/detection)）。
+- すべてのリリースは VirusTotal でスキャンしています（最新リリースの結果: [インストーラ](https://www.virustotal.com/gui/file/50eb6b3651268316f9a5dd174087284f68aaee5c8506698395ce5ce73a2db627/detection) ・ [ポータブル](https://www.virustotal.com/gui/file/ae5ee45320093df1d36a4958a2b5a0bc79a664f7b11ed3992fdae42cd3d7d2e2/detection)）。
 
 ### 「ウイルスが検出されました」と表示されインストーラをダウンロードできません
 
